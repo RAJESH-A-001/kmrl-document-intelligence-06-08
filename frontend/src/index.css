@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kmrl-navy: #0f2744;
+  --color-kmrl-teal: #0d9488;
+  --color-kmrl-teal-dark: #0f766e;
+  --color-kmrl-slate: #64748b;
+  --color-kmrl-bg: #f8fafc;
+  --color-kmrl-border: #e2e8f0;
+}
+
+body {
+  @apply bg-kmrl-bg text-slate-800 antialiased;
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
