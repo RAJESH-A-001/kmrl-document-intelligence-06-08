@@ -151,3 +151,43 @@ export const DEPARTMENTS = [
   'Safety',
   'Management',
 ] as const
+
+export interface ExecutiveBriefActionItem {
+  action: string
+  owner: string
+  priority: string
+  source?: string | null
+}
+
+export interface ExecutiveBriefImportantDate {
+  date: string
+  event: string
+  source?: string | null
+}
+
+export interface ExecutiveBriefItemWithSource {
+  decision?: string
+  risk?: string
+  recommendation?: string
+  text?: string
+  source?: string | null
+}
+
+export interface ExecutiveBriefBudget {
+  approved_budget?: string | null
+  project_cost?: string | null
+  remaining_budget?: string | null
+  source?: string | null
+}
+
+export interface ExecutiveBriefData {
+  summary: string
+  key_decisions: (string | ExecutiveBriefItemWithSource)[]
+  action_items: ExecutiveBriefActionItem[]
+  important_dates: ExecutiveBriefImportantDate[]
+  departments: string[]
+  risks: (string | ExecutiveBriefItemWithSource)[]
+  budget: ExecutiveBriefBudget
+  recommendations: (string | ExecutiveBriefItemWithSource)[]
+}
+

@@ -9,6 +9,7 @@ import type {
   Deadline,
   Document,
   DocumentListResponse,
+  ExecutiveBriefData,
   HealthResponse,
   Relationship,
   User,
@@ -159,6 +160,14 @@ export async function askChat(message: string, conversationId?: string): Promise
   })
   return data
 }
+
+export async function generateExecutiveBrief(documentIds: string[]): Promise<ExecutiveBriefData> {
+  const { data } = await api.post<ExecutiveBriefData>('/executive-brief', {
+    document_ids: documentIds,
+  })
+  return data
+}
+
 
 export function getApiErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
